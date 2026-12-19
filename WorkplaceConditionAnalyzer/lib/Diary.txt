@@ -1,0 +1,14 @@
+19.12.2026
+
+Sain komponentit käsiini ja aloitin niihin tutustumisen niiden dokumentaatioiden avulla. Suunnitelmana tälle päivälle olikin, että 
+pääsen tutustumaan esp32 pohjaiseen kehitysalustaani ja lähden selvittämään miten DHT-22 + AM2302 moduulin saa yhdistettyä järkevästi
+siihen.
+
+Tutustuin arduinon valmisfunktioihin kuten pinMode(), digitalWrite() ja pulseIn(). Funktiot olivat helposti ymmärrettäviä. Jäin kuitenkin
+jumiin projektissa joksikin aikaa, sillä kun moduulin herätettyä koitin mitata pulseIn funktiolla vastaussignaalin arvoja. Arvojen HIGH
+ja LOW pitäisi olla 80 mikrosekuntia, mutta minulle se antoi HIGH arvoksi n. 26 mikrosekuntia, joka vastaa 0-bittiä.
+Funktio pulseIn(DHT22_PIN, LOW) mittaa kuinka pitkään jännite on LOW arvossa ja se on suoritettu kun se palaa takaisin HIGH arvoon.
+Ongelmana oli, että seuraavaksi pulseIn(DHT22_PIN, HIGH) joutuu odottamaan, että tila muuttuu vielä HIGH->LOW->HIGH kunnes se alkaa
+kellottamaan kestoa. PulseIn() funktio ei siis mittaa aikaa, jos jännitetaso on jo heti halutussa.
+
+Loppujen lopuksi projekti saatiin hyvin aloitettua, sillä kosteus- ja lämpötila-arvot saatiin tulostumaan oikein.
