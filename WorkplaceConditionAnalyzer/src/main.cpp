@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <WiFi.h>
 #include "secrets.hh"
 
 // Assign the pin number for the DHT22 sensor
@@ -31,6 +32,15 @@ uint32_t MeasurePulse(uint8_t pin, uint8_t state, uint32_t timeout) {
 
 void setup() {
   Serial.begin(115200);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WiFi_SSID, WiFi_Password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  
+  Serial.println("\nWiFi connected.");
 }
 
 void loop() {
